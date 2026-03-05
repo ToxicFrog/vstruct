@@ -9,11 +9,12 @@ local function str2args(args)
     local args = args..","
     
     for arg in args:gmatch("([^,]*),") do
-      if #arg == 0 then arg = nil
-      elseif tonumber(arg) then arg = tonumber(arg)
+      local larg = arg
+      if #larg == 0 then larg = nil
+      elseif tonumber(larg) then larg = tonumber(larg)
       end
       argv.n = argv.n +1
-      argv[argv.n] = arg
+      argv[argv.n] = larg
     end
   end
   return argv
